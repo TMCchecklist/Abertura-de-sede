@@ -1,0 +1,148 @@
+:root {
+  --bg: #11130f;
+  --panel: #1a1d18;
+  --panel-2: #22261f;
+  --line: #353a31;
+  --text: #f3f1e8;
+  --muted: #a9ad9f;
+  --olive: #7f8d4e;
+  --olive-2: #a0ad68;
+  --gold: #b99a55;
+  --danger: #a54d4d;
+  --ok: #708b57;
+  --warning: #a98445;
+  --radius: 18px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+button:disabled, input:disabled { opacity: .55; cursor: not-allowed; }
+.app-shell { min-height: 100vh; padding-bottom: 78px; }
+.topbar {
+  position: sticky; top: 0; z-index: 10;
+  display:flex; align-items:center; justify-content:space-between;
+  padding: 18px 16px 14px;
+  background: rgba(17,19,15,.94); backdrop-filter: blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.eyebrow { margin:0 0 4px; color:var(--olive-2); font-size:.72rem; letter-spacing:.18em; }
+h1 { margin:0; font-size:1.3rem; }
+h2 { margin-top: 0; }
+.icon-btn { width:42px; height:42px; border:1px solid var(--line); border-radius:12px; background:var(--panel); color:var(--text); }
+main { padding:16px; max-width:900px; margin:0 auto; }
+.grid { display:grid; gap:12px; }
+.grid.two { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.card {
+  background:linear-gradient(180deg,var(--panel),#171a15);
+  border:1px solid var(--line); border-radius:var(--radius); padding:16px;
+  box-shadow:0 8px 28px rgba(0,0,0,.16);
+}
+.card h2,.card h3 { margin-top:0; }
+.stat { font-size:1.7rem; font-weight:800; }
+.muted { color:var(--muted); }
+.section-title { display:flex; justify-content:space-between; align-items:center; gap:12px; margin:4px 0 12px; }
+.btn { border:none; border-radius:12px; padding:12px 14px; background:var(--olive); color:#0f120d; font-weight:800; }
+.btn.secondary { background:var(--panel-2); color:var(--text); border:1px solid var(--line); }
+.btn.danger { background:var(--danger); color:white; }
+.btn.small { padding:8px 10px; font-size:.86rem; }
+.list { display:grid; gap:8px; }
+.row {
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:12px; border:1px solid var(--line); border-radius:14px; background:var(--panel);
+}
+.name-line { display:flex; align-items:center; gap:7px; flex-wrap:wrap; }
+.symbol { font-size:.85rem; opacity:.95; }
+.price { font-weight:800; }
+.controls { display:flex; gap:8px; flex-wrap:wrap; }
+.product-grid { display:grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap:10px; }
+.product-btn { text-align:left; min-height:86px; border-radius:16px; padding:14px; background:var(--panel); color:var(--text); border:1px solid var(--line); }
+.product-btn strong { display:block; margin-bottom:6px; }
+.field { display:grid; gap:6px; margin:12px 0; }
+.field label { color:var(--muted); font-size:.85rem; }
+.field input,.field select,
+.stock-field input {
+  width:100%; padding:12px; border-radius:12px; border:1px solid var(--line); background:#0f110e; color:var(--text);
+}
+.bottom-nav {
+  position:fixed; left:0; right:0; bottom:0; z-index:20;
+  display:grid; grid-template-columns:repeat(5,1fr);
+  background:#11130f; border-top:1px solid var(--line);
+}
+.nav-item { border:none; background:transparent; color:var(--muted); padding:14px 4px; font-size:.78rem; }
+.nav-item.active { color:var(--olive-2); font-weight:800; }
+.toast { position:fixed; left:50%; bottom:90px; transform:translateX(-50%); background:#22261f; border:1px solid var(--line); padding:10px 14px; border-radius:12px; opacity:0; pointer-events:none; transition:.2s; z-index:99; }
+.toast.show { opacity:1; }
+hr { border:none; border-top:1px solid var(--line); margin:16px 0; }
+.kpi { padding:14px; border-radius:16px; background:var(--panel); border:1px solid var(--line); }
+.status-ok { color:#b9d49e; }
+.status-blocked { color:#f0aaaa; }
+.status-warning { color:#e2c178; }
+.empty { padding:18px; color:var(--muted); text-align:center; border:1px dashed var(--line); border-radius:14px; }
+
+/* ESTOQUE */
+.stock-card { margin-bottom: 10px; }
+.stock-name { font-size: 1rem; margin-bottom: 10px; }
+.stock-fields {
+  display:grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap:10px;
+}
+.stock-field { display:grid; gap:5px; min-width:0; }
+.stock-field span { color:var(--muted); font-size:.72rem; }
+.stock-result {
+  margin-top:10px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:9px 10px;
+  border-radius:10px;
+  background:#11130f;
+  border:1px solid var(--line);
+}
+.stock-result strong { color:var(--olive-2); font-size:1.05rem; }
+.conference-row { align-items:flex-start; }
+.conference-data { font-size:.78rem; line-height:1.55; color:var(--muted); margin-top:4px; }
+.conference-status { text-align:right; font-size:.76rem; font-weight:800; max-width:130px; }
+.stock-helper { margin: 0 0 12px; font-size:.84rem; line-height:1.45; }
+
+@media (min-width:700px){
+  .product-grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  .grid.two { grid-template-columns: repeat(4,minmax(0,1fr)); }
+}
+
+/* IDENTIDADE TRIBUNUS E INSÍGNIAS */
+.brand { display:flex; align-items:center; gap:10px; min-width:0; }
+.brand-logo {
+  width:42px; height:42px; object-fit:cover; object-position:center;
+  border-radius:10px; border:1px solid rgba(185,154,85,.45);
+  box-shadow:0 3px 12px rgba(0,0,0,.28);
+  flex:0 0 auto;
+}
+.name-line { min-height:26px; }
+.role-badge {
+  width:22px; height:22px; display:inline-flex; align-items:center; justify-content:center;
+  flex:0 0 22px; border-radius:6px; overflow:hidden;
+  vertical-align:middle;
+}
+.role-badge img {
+  width:100%; height:100%; object-fit:contain; display:block;
+}
+.founder-badge {
+  width:20px; height:20px; flex-basis:20px;
+  border:1px solid var(--gold); color:#e3c575;
+  background:linear-gradient(180deg,#3d321d,#211b11);
+  font-family:Georgia,serif; font-size:.72rem; font-weight:800;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.04);
+}
+@media (max-width:420px){
+  .role-badge { width:20px; height:20px; flex-basis:20px; }
+  .founder-badge { width:19px; height:19px; flex-basis:19px; }
+  .name-line { gap:5px; }
+  .brand-logo { width:38px; height:38px; }
+}

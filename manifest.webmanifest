@@ -1,0 +1,9 @@
+{
+  "name": "Tribunus Caixa",
+  "short_name": "Tribunus Caixa",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#11130f",
+  "theme_color": "#1a1d18",
+  "icons": []
+}

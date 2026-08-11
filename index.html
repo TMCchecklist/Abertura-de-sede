@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1a1d18" />
+  <title>Tribunus Caixa</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-logo" src="assets/logo-tribunus.jpg" alt="Tribunus MC Brasil" />
+        <div>
+          <p class="eyebrow">TRIBUNUS MC</p>
+          <h1>Controle de Caixa</h1>
+        </div>
+      </div>
+      <button id="menuBtn" class="icon-btn" aria-label="Abrir menu">☰</button>
+    </header>
+
+    <main id="app"></main>
+
+    <nav class="bottom-nav" aria-label="Navegação principal">
+      <button data-view="dashboard" class="nav-item active">Resumo</button>
+      <button data-view="members" class="nav-item">Membros</button>
+      <button data-view="commands" class="nav-item">Comandas</button>
+      <button data-view="stock" class="nav-item">Estoque</button>
+      <button data-view="more" class="nav-item">Mais</button>
+    </nav>
+  </div>
+
+  <div id="toast" class="toast" aria-live="polite"></div>
+
+  <!-- Biblioteca usada somente para gerar o PDF do fechamento -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
