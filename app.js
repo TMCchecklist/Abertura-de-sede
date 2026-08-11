@@ -95,11 +95,11 @@ function log(action, details={}){
   saveState();
 }
 const roleAssets = {
-  president: {label:'Presidente', src:'assets/laurels.png'},
-  vice: {label:'Vice-Presidente', src:'assets/laurels.png'},
-  director: {label:'Diretor', src:'assets/swords.png'},
-  shield: {label:'Escudado', src:'assets/shield.png'},
-  nomad: {label:'Nômade', src:'assets/helmet.png'}
+  president: {label:'Presidente', src:'./louros.png'},
+  vice: {label:'Vice-Presidente', src:'./louros.png'},
+  director: {label:'Diretor', src:'./espadas.png'},
+  shield: {label:'Escudado', src:'./escudo.png'},
+  nomad: {label:'Nômade', src:'./capacete.png'}
 };
 function roleLabel(role){
   return ({president:'Presidente',vice:'Vice-Presidente',founder:'Fundador',director:'Diretor',shield:'Escudado',nomad:'Nômade'})[role] || role;
