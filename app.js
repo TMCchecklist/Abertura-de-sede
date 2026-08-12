@@ -33,7 +33,7 @@ const seedProducts = [
   {id:'premium', name:'Cerveja Premium', member:10, guest:12, stockTracked:true},
   {id:'energy', name:'Energético', member:10, guest:12, stockTracked:true},
   {id:'dose', name:'Dose', member:0, guest:4, stockTracked:true},
-  {id:'skewer', name:'Rango · Espetinho', member:7.5, guest:7.5, stockTracked:false},
+  {id:'skewer', name:'Rango · Espetinho', member:7, guest:7, stockTracked:false},
 ];
 
 const defaultState = {
